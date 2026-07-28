@@ -30,6 +30,7 @@ function $ToolBox(tools, is_extras) {
 		tool.$button = $b;
 
 		$b.attr("title", tool.name);
+		$b.attr("data-tool-id", tool.id);
 
 		const $icon = $(E("span")).addClass("tool-icon");
 		$icon.appendTo($b);
@@ -144,4 +145,3 @@ if (dev_theme_tool_icons) {
 }
 
 export { $ToolBox };
-

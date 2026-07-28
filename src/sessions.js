@@ -990,6 +990,15 @@ const update_session_from_location_hash = () => {
 		} else {
 			update_session_from_location_hash();
 		}
+		if (document.querySelector('meta[name="ato-demo"]')) {
+			const demo_url = new URL("ato-demo.png", location.href).href;
+			load_image_from_uri(demo_url).then((info) => {
+				open_from_image_info(info, null, null, true, true);
+				document.body.dataset.atoDemoLoaded = "true";
+				document.body.dataset.atoUpstreamCommit =
+					"53be67ab8c47cc0d2168899e7481bc04839c4c81";
+			}, show_resource_load_error_message);
+		}
 	}
 };
 
@@ -1057,4 +1066,3 @@ if (is_discord_embed) {
 export { new_local_session };
 // Temporary globals until all dependent code is converted to ES Modules
 window.new_local_session = new_local_session; // used by functions.js
-
