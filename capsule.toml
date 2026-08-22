@@ -26,5 +26,38 @@ ready_path = "/__ato/health"
 target = "workspace"
 use = "ato.workspace@1"
 
+[workspace]
+include = [
+  "server.py",
+  "index.html",
+  "about.html",
+  "privacy.html",
+  "favicon.ico",
+  "manifest.webmanifest",
+  "browserconfig.xml",
+  "LICENSE.txt",
+  "src",
+  "styles",
+  "lib",
+  "localization",
+  "images",
+  "audio",
+  "help",
+]
+exclude = [
+  "lib/tracky-mouse/desktop-app",
+  "lib/tracky-mouse/website",
+  "lib/tracky-mouse/core/lib/tf.js.map",
+  "lib/pdf.js/build/pdf.worker.js.map",
+  "lib/pdf.js/build/pdf.js.map",
+  "lib/pdf.js/web/viewer.js.map",
+  "lib/pdf.js/build/pdf.sandbox.js.map",
+  "lib/gif.js/gif.worker.js.map",
+  "lib/gif.js/gif.js.map",
+  "lib/os-gui/build/windows-98.css.map",
+  "lib/98.css/98.custom-build.css.map",
+  "images/tracky-mouse-jspaint-demo.mp4",
+]
+
 [encap]
 materializers = ["ato.replay@1"]
