@@ -1,0 +1,30 @@
+schema = 1
+
+[[process]]
+id = "app"
+command = ["python3", "server.py"]
+cwd = "."
+
+[[adapter]]
+target = "app"
+use = "ato.process@1"
+
+[[port]]
+id = "app.http"
+node = "app"
+protocol = "ato.http@1"
+role = "server"
+
+[[adapter]]
+port = "app.http"
+use = "ato.http@1"
+listen = "127.0.0.1:38975"
+upstream = "127.0.0.1:38976"
+ready_path = "/__ato/health"
+
+[[adapter]]
+target = "workspace"
+use = "ato.workspace@1"
+
+[encap]
+materializers = ["ato.replay@1"]
