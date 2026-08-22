@@ -56,7 +56,6 @@ exclude = [
   "lib/gif.js/gif.js.map",
   "lib/os-gui/build/windows-98.css.map",
   "lib/98.css/98.custom-build.css.map",
-  "images/tracky-mouse-jspaint-demo.mp4",
 ]
 
 [encap]
